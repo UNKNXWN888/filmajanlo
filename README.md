@@ -23,4 +23,4 @@ Rétegzett Spring Boot webalkalmazás személyre szabott filmajánlóval, szerve
 2. Nyisd meg a böngészőben a `http://localhost:9090` címet.
 
 * **Admin fiók (felnőtt):** `admin` / `admin123`
-* **Kiskorú tesztfiók (16 éves, BR-01 teszteléshez):** `kiskoru` / `kiskoru123`
+* **Kiskorú tesztfiók (16 éves, BR-01 teszteléshez):** `kiskoru` / `kiskoru123` 
