@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmajánló – Katalógus és Ajánlórendszer</title>
+    <link rel="stylesheet" href="/css/style.css?v=1">
+</head>
+<body>
+
+<div id="auth-section" class="auth-wrapper">
+    <div class="card auth-card">
+        <h1 id="auth-title">Filmajánló</h1>
+        <p id="auth-subtitle" class="muted">Jelentkezz be a filmek megtekintéséhez és értékeléséhez</p>
+
+        <form id="auth-form">
+            <label for="username">Felhasználónév vagy e-mail</label>
+            <input type="text" id="username" value="admin" required>
+
+            <div id="register-fields" class="hidden">
+                <label for="email">E-mail cím (opcionális)</label>
+                <input type="email" id="email" placeholder="pelda@domain.hu">
+
+                <label for="birthdate">Születési dátum (18+ korhatár-ellenőrzéshez)</label>
+                <input type="date" id="birthdate">
+            </div>
+
+            <label for="password">Jelszó</label>
+            <input type="password" id="password" value="admin123" required>
+
+            <button type="submit" id="auth-submit-btn" class="btn btn-primary full-width">Bejelentkezés</button>
+        </form>
+
+        <p id="auth-error" class="msg-error"></p>
+        <p id="auth-success" class="msg-success"></p>
+
+        <div class="auth-switch">
+            <span id="auth-switch-text">Nincs még fiókod?</span>
+            <button type="button" id="auth-toggle-btn" class="link-btn">Regisztráció</button>
+        </div>
+
+        <div class="demo-accounts">
+            <small>Tesztfiókok: <strong>admin / admin123</strong> (felnőtt, admin) | <strong>kiskoru / kiskoru123</strong> (16 éves)</small>
+        </div>
+    </div>
+</div>
+
+<div id="app-section" class="hidden">
+    <header class="topbar">
+        <div class="brand">Filmajánló Rendszer</div>
+        <div class="user-info">
+            <span id="user-badge"></span>
+            <button id="logout-btn" class="btn btn-secondary">Kijelentkezés</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="global-alert" class="alert hidden"></div>
+
+        <section class="card recommend-card">
+            <h2>Személyre szabott filmajánló (BR-02)</h2>
+            <div class="inline-form">
+                <select id="rec-genre">
+                    <option value="Mindegy">Műfaj: Mindegy</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Krimi">Krimi</option>
+                    <option value="Dráma">Dráma</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Akció">Akció</option>
+                </select>
+                <select id="rec-rating">
+                    <option value="">Min. értékelés: Mindegy</option>
+                    <option value="7">Min. 7.0</option>
+                    <option value="8">Min. 8.0</option>
+                    <option value="9">Min. 9.0</option>
+                </select>
+                <button id="rec-btn" class="btn btn-primary">Ajánlj egy filmet</button>
+            </div>
+            <div id="rec-result" class="rec-box hidden"></div>
+        </section>
+
+        <div class="main-grid">
+            <div class="left-col">
+                <section class="card">
+                    <div class="section-header">
+                        <h2>Filmkatalógus</h2>
+                        <div class="filters">
+                            <input type="text" id="filter-search" placeholder="Keresés címre...">
+                            <select id="filter-genre">
+                                <option value="">Összes műfaj</option>
+                                <option value="Sci-Fi">Sci-Fi</option>
+                                <option value="Krimi">Krimi</option>
+                                <option value="Dráma">Dráma</option>
+                                <option value="Thriller">Thriller</option>
+                                <option value="Akció">Akció</option>
+                            </select>
+                            <select id="filter-age">
+                                <option value="">Minden korhatár</option>
+                                <option value="12">Max 12+</option>
+                                <option value="16">Max 16+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Cím</th>
+                            <th>Rendező</th>
+                            <th>Műfaj</th>
+                            <th>Korhatár</th>
+                            <th>Értékelés</th>
+                            <th>Állapot</th>
+                            <th>Műveletek</th>
+                        </tr>
+                        </thead>
+                        <tbody id="movies-tbody"></tbody>
+                    </table>
+                </section>
+
+                <section class="card">
+                    <h2>Új film felvétele</h2>
+                    <form id="movie-form" class="form-grid">
+                        <input type="text" id="movie-title" placeholder="Film címe *" required>
+                        <input type="text" id="movie-director" placeholder="Rendező neve">
+                        <input type="text" id="movie-genre" placeholder="Műfaj (pl. Sci-Fi, Dráma)">
+                        <input type="number" id="movie-year" placeholder="Megjelenési év">
+                        <select id="movie-age">
+                            <option value="0">Korhatár: 0+</option>
+                            <option value="12" selected>Korhatár: 12+</option>
+                            <option value="16">Korhatár: 16+</option>
+                            <option value="18">Korhatár: 18+</option>
+                        </select>
+                        <input type="url" id="movie-trailer" placeholder="Előzetes link (opcionális)">
+                        <textarea id="movie-desc" placeholder="Rövid leírás..." rows="2" class="full-span"></textarea>
+                        <button type="submit" class="btn btn-primary">Film mentése</button>
+                    </form>
+                </section>
+            </div>
+
+            <div class="right-col">
+                <section class="card" id="detail-card">
+                    <h2>Film adatlap (BR-01 ellenőrzés)</h2>
+                    <div id="movie-detail">
+                        <p class="muted">Kattints bármelyik film <strong>Adatlap</strong> gombjára a részletek megnyitásához. (A 18+ filmeket a szerver ellenőrzi!)</p>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>Rendezői statisztika</h2>
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Rendező</th>
+                            <th>Filmek</th>
+                            <th>Átlag</th>
+                        </tr>
+                        </thead>
+                        <tbody id="stats-tbody"></tbody>
+                    </table>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="/js/app.js?v=1"></script>
+</body>
+</html>
